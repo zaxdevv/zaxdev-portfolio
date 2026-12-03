@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="КАДР — камерный кинотеатр. Афиша и демонстрационный выбор мест.">
+  <title>КАДР — камерный кинотеатр</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23e3fa92'/%3E%3Cpath d='M9 8v16m0-7L23 8M9 17l14 7' stroke='%23101114' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="#home" aria-label="КАДР — на главную"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" stroke="currentColor" stroke-width="1.7"/><path d="m10 8 6 4-6 4V8Z" fill="currentColor"/></svg>КАДР<span>.</span></a>
+    <nav aria-label="Навигация"><a href="#programme">Афиша</a><a href="#cinema-info">О кинотеатре</a></nav>
+    <a class="header-cta" href="#booking">Выбрать места <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="home" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-label"><span class="dot"></span> Камерный кинотеатр <span class="muted-slash">/</span> Москва</p>
+        <h1 id="hero-title">Кино<br>в темноте<span>.</span></h1>
+        <p class="intro">Один зал, 48 мест и фильмы, которые хочется обсуждать после титров.</p>
+        <a class="primary hero-cta" href="#programme">Смотреть афишу <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-art"><img src="night.svg" alt="Иллюстрация к фильму: поезд над ночным городом на фоне огромной луны" width="880" height="620" fetchpriority="high"><span class="feature-tag"><span></span> Фильм недели</span><span class="frame-mark" aria-hidden="true">✦</span></div>
+        <figcaption><span>«Ночной маршрут»</span><span>2025 <b>·</b> 104 мин</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="programme" id="programme" aria-labelledby="programme-title">
+      <div class="section-heading"><h2 id="programme-title">Афиша<span>.</span></h2><p id="programme-range" class="eyebrow">5—9 декабря / 2026</p></div>
+      <div class="days" id="days" role="group" aria-label="День показа"></div>
+      <div class="films" id="films"></div>
+    </section>
+
+    <section class="booking" id="booking" aria-labelledby="booking-title">
+      <div class="section-heading"><h2 id="booking-title">Места в зале<span>.</span></h2><p class="eyebrow">Один зал / 48 мест</p></div>
+      <div class="booking-grid">
+        <div class="hall">
+          <div class="hall-head"><h3>Схема зала</h3><span id="availability" class="eyebrow"></span></div>
+          <div class="screen" aria-hidden="true"><span>Экран</span></div>
+          <div id="seats" class="seats" role="group" aria-label="Места в зале"></div>
+          <ul class="legend" aria-label="Обозначения"><li><i></i> Свободно</li><li><i></i> Занято</li><li><i></i> Выбрано</li></ul>
+        </div>
+        <aside class="order" aria-labelledby="order-title">
+          <div class="eyebrow order-label"><span class="dot"></span> Ваш сеанс</div>
+          <h3 id="order-title"></h3><p id="order-session"></p>
+          <dl><div><dt>Цена за место</dt><dd id="unit-price"></dd></div><div><dt>Ваши места</dt><dd id="order-seats">Не выбраны</dd></div></dl>
+          <div class="total" aria-live="polite" aria-atomic="true"><span>Итого</span><strong id="total">0 ₽</strong></div>
+          <button type="button" class="primary" id="ticket-open" disabled>Получить демобилет <span aria-hidden="true">↗</span></button>
+          <p class="order-note">Это демо. Оплаты и реальной брони нет.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer" id="cinema-info"><a class="brand" href="#home">КАДР<span>.</span></a><p>Камерный кинотеатр в Москве.<br>Вымышленная афиша и демонстрационная касса.</p><a class="up" href="#home">Наверх ↑</a></footer>
+
+  <dialog id="ticket" aria-labelledby="ticket-title">
+    <div class="ticket-paper">
+      <div class="ticket-top"><span class="brand">КАДР<span>.</span></span><button class="ticket-close" type="button" aria-label="Закрыть билет" autofocus>×</button></div>
+      <p class="eyebrow ticket-kicker">Демонстрационный билет · Зал 01</p>
+      <h2 id="ticket-title"></h2>
+      <div class="ticket-frame"><img id="ticket-poster" alt="" decoding="async"></div>
+      <dl class="ticket-facts"><div><dt>Дата</dt><dd id="ticket-date"></dd></div><div><dt>Начало</dt><dd id="ticket-time"></dd></div><div><dt>Места</dt><dd id="ticket-seats"></dd></div><div><dt>Итого</dt><dd id="ticket-price"></dd></div></dl>
+      <div class="ticket-stub"><div class="barcode" aria-hidden="true"></div><p>Без оплаты и бронирования.<br>Не является пропуском.</p></div>
+    </div>
+  </dialog>
+</body>
+</html>
