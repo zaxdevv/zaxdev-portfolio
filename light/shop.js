@@ -49,10 +49,11 @@ function save() {
 }
 function renderHero() {
   const variant = arc.variants[finish];
+  const suffix = finish === 'oxide' ? '' : `-${finish}`;
   const frames = {
     object: [variant.image, `Настольная лампа «Арка 01», отделка «${variant.name}»`, `Арка 01 · ${variant.name}`, '01'],
-    material: ['material', 'Фактура алюминиевого купола в отделке «Терракота»', 'Алюминий · Терракота', '02'],
-    room: ['room', 'Терракотовая «Арка 01» на консоли из морёного дуба', 'В интерьере · Терракота', '03']
+    material: [`material${suffix}`, `Фактура алюминиевого купола в отделке «${variant.name}»`, `Алюминий · ${variant.name}`, '02'],
+    room: [`room${suffix}`, `«Арка 01» в отделке «${variant.name}» на консоли из морёного дуба`, `В интерьере · ${variant.name}`, '03']
   };
   const [image, alt, label, index] = frames[view];
   const element = $('#hero-image');

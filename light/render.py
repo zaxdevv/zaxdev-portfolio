@@ -5,6 +5,7 @@ import sys
 
 import bpy  # type: ignore[import-not-found]  # Provided by Blender.
 from mathutils import Vector  # type: ignore[import-not-found]
+
 ROOT=os.path.dirname(os.path.abspath(__file__))
 OUT=os.path.join(ROOT,'assets'); os.makedirs(OUT,exist_ok=True)
 
@@ -67,15 +68,21 @@ selected=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 for slug,color in [('rust',rust),('moss',moss),('chalk',chalk)]:
  if selected and slug not in selected:continue
  setup((.37,.28,.21));m=mat('Satin anodised aluminium',color,.31,.52,.2);lamp(m);camera((3,-7,3.07),(0,0,.91),3.65);render('arc-'+slug,1200 if slug=='rust' else 900,820 if slug=='rust' else 615)
- if slug=='rust' and (not selected or 'macro' in selected):
-  camera((3,-6,3.5),(.32,0,1.48),1.66);render('material',760,650)
+ if not selected or 'macro' in selected:
+  camera((3,-6,3.5),(.32,0,1.48),1.66);render('material' if slug=='rust' else 'material-'+slug,760,650)
 if not selected or 'room' in selected:
  setup((.24,.15,.091)); wall=mat('Limewash',(.46,.34,.23),.83,0,.37); oak=mat('Smoked oak',(.117,.056,.025),.42,0,.28);linen=mat('Tobacco linen',(.33,.216,.118),.92,0,.39); book=mat('Cream canvas',(.53,.44,.30),.81,0,.13); ink=mat('Ink',(.047,.048,.031),.65)
  box('Back wall',(0,1.7,3),(30,.2,6),wall,0);box('Console top',(0,.17,.73),(6.4,1.53,.14),oak,.035);box('Console foot',(-2.2,.38,.32),(.19,.97,.65),oak,.024);box('Console foot',(2.2,.38,.32),(.19,.97,.65),oak,.024)
  box('Framed print',(-1.28,1.49,2.05),(1.6,.09,2.06),oak,.024);box('Print paper',(-1.28,1.428,2.05),(1.5,.025,1.96),book,.002);p=box('Print form',(-1.31,1.403,2.1),(.72,.012,1.12),ink,.034);p.rotation_euler[1]=.31
  box('Book',(-.95,-.22,.84),(.87,.64,.082),linen,.012);o=box('Book',(-.99,-.21,.915),(.64,.48,.07),book,.009);o.rotation_euler.z=-.12
  ceramic=mat('Unglazed ceramic',(.29,.25,.16),.64,0,.34);lathe('Vase',[(0,0),(.16,0),(.2,.07),(.212,.21),(.18,.37),(.09,.49),(.086,.58),(.067,.58),(.058,.49),(.13,.34),(.16,.18),(.12,.05),(0,.05)],ceramic,(-1.97,.24,.8))
- lamp(mat('Satin rust',rust,.31,.52,.2),(.56,-.1,.8));camera((2.3,-7,3.55),(-.42,.24,1.62),4.8);render('room',1120,750)
+ before=set(bpy.data.objects)
+ lamp(mat('Satin rust',rust,.31,.52,.2),(.56,-.1,.8));camera((2.3,-7,3.55),(-.42,.24,1.62),4.8)
+ lamp_materials={material for obj in set(bpy.data.objects)-before if obj.type=='MESH' for material in obj.data.materials if material and material.name.startswith('Satin rust')}
+ for slug,color in [('rust',rust),('moss',moss),('chalk',chalk)]:
+  if selected and slug=='rust':continue
+  for material in lamp_materials:material.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(*color,1)
+  render('room' if slug=='rust' else 'room-'+slug,1120,750)
 if not selected or 'catalog' in selected:
  setup((.32,.30,.23));m=mat('Olive enamel',(.14,.17,.075),.32,.48,.15);d=mat('Cord',(.03,.025,.018));lathe('Pendant',[(0,1.35),(.71,1.35),(.75,1.36),(.76,1.39),(.72,1.46),(.63,1.60),(.50,1.77),(.35,1.91),(.23,1.96),(.13,1.98),(0,1.98)],m);lathe('Cord',[(0,1.97),(.025,1.97),(.025,4),(0,4)],d);camera((2,-7,2.45),(0,0,1.65),2.72);render('pendant',780,620)
  setup((.32,.24,.18));wall=mat('Warm wall',(.51,.37,.25),.8,0,.3);box('Vertical sweep',(0,.35,2),(14,.12,7),wall);m=mat('Smoked bronze',(.23,.095,.044),.32,.64,.2);p=lathe('Backplate',[(0,0),(.47,0),(.49,.03),(.49,.08),(.44,.12),(0,.12)],m,(0,.27,1.78));p.rotation_euler.x=math.pi/2;opal=mat('Opal',(.87,.66,.42),.28);bulb('Glass globe',.30,1.78,opal,(.06,-.12,0));camera((2.75,-6,2.74),(0,0,1.78),2.2);render('wall',780,620)
