@@ -1,9 +1,9 @@
 'use strict';
 
 const films = [
-  { id: 'night', title: 'Ночной маршрут', meta: 'Неонуар · 104 мин', age: '16+', price: 650 },
-  { id: 'tide', title: 'Линия прилива', meta: 'Драма · 92 мин', age: '12+', price: 550 },
-  { id: 'window', title: 'Южное окно', meta: 'Мелодрама · 98 мин', age: '16+', price: 600 },
+  { id: 'night', title: 'Ночной маршрут', meta: 'Неонуар · 104 мин', summary: 'Машинист находит на конечной запись завтрашнего рейса.', age: '16+', price: 650 },
+  { id: 'tide', title: 'Линия прилива', meta: 'Драма · 92 мин', summary: 'Две сестры возвращаются в дом, который море отрезает от берега.', age: '12+', price: 550 },
+  { id: 'window', title: 'Южное окно', meta: 'Мелодрама · 98 мин', summary: 'Соседи начинают переписку через окна пустого дома напротив.', age: '16+', price: 600 },
 ];
 const days = [
   { date: 5, label: 'Сб', times: [['18:40','21:15'],['12:20','16:35'],['14:25']] },
@@ -36,9 +36,9 @@ const total = () => state.seats.size * films[state.film].price;
 $('days').innerHTML = days.map(({ date, label }, i) => `<button type="button" class="day" data-day="${i}" aria-label="${date} декабря, ${['суббота','воскресенье','понедельник','вторник','среда'][i]}" aria-pressed="false"><strong>${date}</strong><span>${label}</span></button>`).join('');
 
 function renderFilms() {
-  $('films').innerHTML = films.map(({ id, title, meta, age }, i) => `<article class="film${i === state.film ? ' active' : ''}">
+  $('films').innerHTML = films.map(({ id, title, meta, summary, age }, i) => `<article class="film${i === state.film ? ' active' : ''}">
     <div class="poster"><img loading="lazy" src="${id}.svg" alt=""><span class="age">${age}</span></div>
-    <div class="film-body"><h3>${title}</h3><p>${meta}</p><div class="times" role="group" aria-label="Сеансы фильма «${title}»">${days[state.day].times[i].map((time, j) => `<button type="button" class="time" data-film="${i}" data-session="${j}" aria-pressed="${i === state.film && j === state.session}">${time}</button>`).join('')}</div></div>
+    <div class="film-body"><h3>${title}</h3><p>${meta}</p><p class="film-summary">${summary}</p><div class="times" role="group" aria-label="Сеансы фильма «${title}»">${days[state.day].times[i].map((time, j) => `<button type="button" class="time" data-film="${i}" data-session="${j}" aria-pressed="${i === state.film && j === state.session}">${time}</button>`).join('')}</div></div>
   </article>`).join('');
 }
 
@@ -110,6 +110,7 @@ $('ticket-open').addEventListener('click', () => {
   $('ticket-price').textContent = money(total());
   $('ticket').showModal();
 });
+$('ticket').querySelector('.ticket-print').addEventListener('click', () => window.print());
 $('ticket').querySelector('.ticket-close').addEventListener('click', () => $('ticket').close());
 $('ticket').addEventListener('click', event => { if (event.target === $('ticket')) $('ticket').close(); });
 $('ticket').addEventListener('close', () => $('ticket-open').focus({ preventScroll: true }));

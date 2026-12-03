@@ -14,4 +14,14 @@
 .ticket-frame{margin-top:13px;border:1px solid #3b3630;border-radius:3px;overflow:hidden;background:#26242a}
 .ticket-frame img{height:clamp(84px,15vh,128px);object-fit:cover;object-position:center 55%}
 .ticket-frame img[src="night.svg"]{object-position:center 64%}
+.film p.film-summary{color:var(--text);line-height:1.4;margin-bottom:12px}
+.ticket-print{width:100%;min-height:44px;margin:0 0 16px;border:1px solid #958b73;border-radius:4px;background:transparent;font-weight:650}
+.ticket-print:focus-visible{outline-color:#526322}.ticket-print:hover{background:#e8dbbd}
+@media print{
+  html,body{background:white!important;overflow:visible!important}
+  body:has(#ticket[open]) > :not(#ticket),.ticket-close,.ticket-print{display:none!important}
+  #ticket[open]{position:static;width:min(100%,490px);max-height:none;overflow:visible;box-shadow:none;border:1px solid #958b73;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #ticket::backdrop{display:none}
+  .ticket-paper{break-inside:avoid}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
