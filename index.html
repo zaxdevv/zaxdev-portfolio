@@ -21,126 +21,24 @@
   <link rel="preload" href="fonts/golos-text-normal-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/selected.css">
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
-  <header class="top">
-    <a class="logo" href="./">zaxdev<span>.</span></a>
-    <nav class="nav" aria-label="Разделы">
-      <a href="#raboty">Сайты</a>
-      <a href="#avtomatizaciya">Боты и автоматизация</a>
-      <a href="#uslugi">Услуги и сроки</a>
-    </nav>
-    <a class="top__tg" href="https://t.me/lev_backend">Telegram</a>
-  </header>
-
+  <header class="top"><a class="logo" href="./">zaxdev<span>.</span></a><a class="contact-link" href="https://kwork.ru/user/hmsusbusas">Написать на Kwork ↗</a></header>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div>
-        <p class="chip">Беру новые заказы</p>
-        <h1 id="hero-title">Сайты, боты и&nbsp;парсеры <span class="grad">на&nbsp;заказ</span></h1>
-        <p class="hero__lead">Делаю лендинги, Telegram-ботов, парсеры маркетплейсов и скрипты, которые снимают рутину. Ниже мои проекты: сайты открываются в браузере, код лежит на GitHub.</p>
-        <p class="hero__actions">
-          <a class="button" href="https://t.me/lev_backend">Написать в Telegram</a>
-          <a class="ghost" href="#raboty">Смотреть работы ↓</a>
-        </p>
-      </div>
-      <dl class="facts">
-        <div><dt>Где</dt><dd>Москва, работаю удалённо</dd></div>
-        <div><dt>Стек</dt><dd>Python, JavaScript, HTML и CSS</dd></div>
-        <div><dt>Ответ</dt><dd>обычно в течение часа, с 10 до 22 по Москве</dd></div>
-        <div><dt>Сроки</dt><dd>от 3 дней до 2 недель</dd></div>
-      </dl>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Лендинги</span><span>Telegram-боты</span><span>Парсеры</span><span>Мониторинг цен</span><span>Автоматизация</span><span>Интеграции через API</span>
-        <span>Лендинги</span><span>Telegram-боты</span><span>Парсеры</span><span>Мониторинг цен</span><span>Автоматизация</span><span>Интеграции через API</span>
-      </div>
-    </div>
-
-    <section class="now" aria-labelledby="now-title">
-      <div class="now__text">
-        <p class="label">Сейчас делаю</p>
-        <h2 id="now-title">Pulsewatch</h2>
-        <p>Мониторинг сайтов, API и сертификатов из нескольких регионов. Инцидент открывается только после подтверждения сбоя большинством регионов, уведомления уходят в Telegram, почту и Slack, у каждого проекта есть публичная статус-страница.</p>
-        <p class="now__stack">FastAPI · PostgreSQL · React · Docker</p>
-        <p><a class="link" href="https://github.com/zaxdevv/pulsewatch">Код и запуск на GitHub</a></p>
-      </div>
-      <figure class="now__shot">
-        <span class="work__bar" aria-hidden="true"><i></i><i></i><i></i><span>pulsewatch</span></span>
-        <picture><source type="image/avif" srcset="img/pulsewatch-720.avif 720w, img/pulsewatch-1200.avif 1200w" sizes="(min-width: 1000px) 560px, 100vw"><img src="img/pulsewatch-720.webp" srcset="img/pulsewatch-720.webp 720w, img/pulsewatch-1200.webp 1200w" sizes="(min-width: 1000px) 560px, 100vw" width="1200" height="750" alt="Экран монитора в pulsewatch: аптайм 99,99 %, график отклика за неделю, этапы запроса и регионы" fetchpriority="high" decoding="async"></picture>
-      </figure>
-    </section>
-
-    <section class="works" id="raboty" aria-labelledby="works-title">
-      <div class="section-head">
-        <div><p class="label">01 / сайты</p><h2 id="works-title">Сайты</h2></div>
-        <p>Пять концептов для придуманных заказчиков, у каждого своё направление. Всё на HTML, CSS и немного JavaScript, Lighthouse 96-100.</p>
-      </div>
-      <article class="work">
-        <a class="work__shot" href="https://zaxdevv.github.io/marta-berg/" tabindex="-1" aria-hidden="true">
-          <span class="work__bar"><i></i><i></i><i></i><span>marta-berg</span></span>
-          <picture><source type="image/avif" srcset="img/marta-berg-720.avif 720w, img/marta-berg-1200.avif 1200w" sizes="(min-width: 1000px) 560px, 100vw"><img src="img/marta-berg-720.webp" srcset="img/marta-berg-720.webp 720w, img/marta-berg-1200.webp 1200w" sizes="(min-width: 1000px) 560px, 100vw" width="1200" height="750" alt="Первый экран сайта фотографа: заголовок «Фотограф архитектуры. Петербург.» и вертикальный ч/б кадр лестницы" loading="lazy" decoding="async"></picture>
-        </a>
-        <div class="work__text">
-          <p class="work__kind">Сайт фотографа архитектуры</p>
-          <h3>Марта Берг</h3>
-          <p>Три серии снимков Петербурга, подписи как в каталоге выставки, просмотр в полный размер. Крупные фотографии занимают большую часть страницы.</p>
-          <p class="work__links"><a href="https://zaxdevv.github.io/marta-berg/">Открыть сайт</a><a href="https://github.com/zaxdevv/marta-berg">Код</a></p>
-        </div>
+    <h1 class="statement">Делаю сайты, на которых можно сразу попробовать, как всё работает.</h1>
+    <section class="works selected" id="raboty" aria-label="Избранные проекты">
+      <article class="feature-work" id="marta-berg">
+        <div class="feature-work__copy"><p class="label">01 / Фотокнига · концепт</p><h2>Марта Берг</h2><p>Собрал фотосерию с полноэкранным просмотром, свайпом и возвратом к последнему кадру.</p><p class="work__links"><a href="https://zaxdevv.github.io/marta-berg/">Открыть демо</a><a href="https://github.com/zaxdevv/marta-berg">Код</a></p></div>
+        <picture><source media="(max-width: 640px)" srcset="img/selected-marta-berg-mobile.webp"><img src="img/selected-marta-berg.webp" alt="Марта Берг — экран работающего демо" fetchpriority="high"></picture>
       </article>
-      <article class="work">
-        <a class="work__shot" href="https://zaxdevv.github.io/utro-coffee/" tabindex="-1" aria-hidden="true">
-          <span class="work__bar"><i></i><i></i><i></i><span>utro-coffee</span></span>
-          <picture><source type="image/avif" srcset="img/utro-coffee-720.avif 720w, img/utro-coffee-1200.avif 1200w" sizes="(min-width: 1000px) 560px, 100vw"><img src="img/utro-coffee-720.webp" srcset="img/utro-coffee-720.webp 720w, img/utro-coffee-1200.webp 1200w" sizes="(min-width: 1000px) 560px, 100vw" width="1200" height="750" alt="Первый экран сайта кофейни: заголовок про 7:30 и фото капучино сверху" loading="lazy" decoding="async"></picture>
-        </a>
-        <div class="work__text">
-          <p class="work__kind">Лендинг кофейни</p>
-          <h3>Утро</h3>
-          <p>Меню свёрстано как печатный лист, табличка с часами показывает, открыто ли сейчас. Маршрут нарисован на схеме квартала.</p>
-          <p class="work__links"><a href="https://zaxdevv.github.io/utro-coffee/">Открыть сайт</a><a href="https://github.com/zaxdevv/utro-coffee">Код</a></p>
-        </div>
-      </article>
-      <article class="work">
-        <a class="work__shot" href="https://zaxdevv.github.io/forma-fitness/" tabindex="-1" aria-hidden="true">
-          <span class="work__bar"><i></i><i></i><i></i><span>forma-fitness</span></span>
-          <picture><source type="image/avif" srcset="img/forma-fitness-720.avif 720w, img/forma-fitness-1200.avif 1200w" sizes="(min-width: 1000px) 560px, 100vw"><img src="img/forma-fitness-720.webp" srcset="img/forma-fitness-720.webp 720w, img/forma-fitness-1200.webp 1200w" sizes="(min-width: 1000px) 560px, 100vw" width="1200" height="750" alt="Первый экран сайта фитнес-клуба: заголовок и чёрное табло с ближайшим занятием" loading="lazy" decoding="async"></picture>
-        </a>
-        <div class="work__text">
-          <p class="work__kind">Сайт фитнес-клуба</p>
-          <h3>Форма</h3>
-          <p>Расписание на неделю открывается на сегодняшнем дне, фильтруется по залу, табло показывает ближайшее занятие.</p>
-          <p class="work__links"><a href="https://zaxdevv.github.io/forma-fitness/">Открыть сайт</a><a href="https://github.com/zaxdevv/forma-fitness">Код</a></p>
-        </div>
-      </article>
-      <article class="work">
-        <a class="work__shot" href="https://github.com/zaxdevv/shum-agency" tabindex="-1" aria-hidden="true">
-          <span class="work__bar"><i></i><i></i><i></i><span>shum-agency</span></span>
-          <picture><source type="image/avif" srcset="img/shum-agency-720.avif 720w, img/shum-agency-1200.avif 1200w" sizes="(min-width: 1000px) 560px, 100vw"><img src="img/shum-agency-720.webp" srcset="img/shum-agency-720.webp 720w, img/shum-agency-1200.webp 1200w" sizes="(min-width: 1000px) 560px, 100vw" width="1200" height="750" alt="Первый экран сайта агентства: огромное слово ШУМ и оранжевая плашка с описанием" loading="lazy" decoding="async"></picture>
-        </a>
-        <div class="work__text">
-          <p class="work__kind">Сайт агентства</p>
-          <h3>ШУМ</h3>
-          <p>Крупная типографика и плакаты на CSS вместо выдуманных кейсов. Единственный проект, где можно было позволить себе дерзость.</p>
-          <p class="work__links"><a href="https://github.com/zaxdevv/shum-agency">Код и локальный запуск</a></p>
-        </div>
-      </article>
-      <article class="work">
-        <a class="work__shot" href="https://zaxdevv.github.io/northlight/" tabindex="-1" aria-hidden="true">
-          <span class="work__bar"><i></i><i></i><i></i><span>northlight</span></span>
-          <picture><source type="image/avif" srcset="img/northlight-720.avif 720w, img/northlight-1200.avif 1200w" sizes="(min-width: 1000px) 560px, 100vw"><img src="img/northlight-720.webp" srcset="img/northlight-720.webp 720w, img/northlight-1200.webp 1200w" sizes="(min-width: 1000px) 560px, 100vw" width="1200" height="750" alt="Первый экран лендинга аналитики: заголовок и окно приложения с воронкой" loading="lazy" decoding="async"></picture>
-        </a>
-        <div class="work__text">
-          <p class="work__kind">Лендинг SaaS-сервиса</p>
-          <h3>Northlight</h3>
-          <p>Экраны продукта свёрстаны вручную: воронка, когорты удержания, живая лента событий. Тарифы таблицей и FAQ.</p>
-          <p class="work__links"><a href="https://zaxdevv.github.io/northlight/">Открыть сайт</a><a href="https://github.com/zaxdevv/northlight">Код</a></p>
-        </div>
+      <article class="feature-work" id="northlight">
+        <div class="feature-work__copy"><p class="label">02 / Продуктовая аналитика · концепт</p><h2>Northlight</h2><p>Сделал воронку и отчёт, где выбор периода и канала пересчитывает график и итог.</p><p class="work__links"><a href="https://zaxdevv.github.io/northlight/?view=sources&days=30&source=telegram#demo">Открыть демо</a><a href="https://github.com/zaxdevv/northlight">Код</a></p></div>
+        <picture><source media="(max-width: 640px)" srcset="img/selected-northlight-mobile.webp"><img src="img/selected-northlight.webp" alt="Northlight — экран работающего демо" loading="lazy"></picture>
       </article>
     </section>
-
+    <section class="more" aria-labelledby="more-title"><h2 id="more-title">Другие сайты</h2><ul><li><div><h3>Утро</h3><p>Сверстал меню с ценами, часами работы и схемой подхода.</p><small>Кофейня · концепт</small></div><p class="work__links"><a href="https://zaxdevv.github.io/utro-coffee/">Открыть демо</a><a href="https://github.com/zaxdevv/utro-coffee">Код</a></p></li><li><div><h3>Форма</h3><p>Объединил расписание по залам и демозапись на выбранное занятие.</p><small>Фитнес-клуб · концепт</small></div><p class="work__links"><a href="https://zaxdevv.github.io/forma-fitness/">Открыть демо</a><a href="https://github.com/zaxdevv/forma-fitness">Код</a></p></li></ul></section>
     <section class="auto" id="avtomatizaciya" aria-labelledby="auto-title">
       <div class="section-head">
         <div><p class="label">02 / программы</p><h2 id="auto-title">Боты и автоматизация</h2></div>
@@ -201,12 +99,12 @@
 
     <section class="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Есть задача<span class="grad">?</span></h2>
-      <p>Напишите в Telegram, что нужно сделать и к какому сроку. Можно без технического задания, разберёмся вместе.</p>
-      <p><a class="button" href="https://t.me/lev_backend">@lev_backend в Telegram</a></p>
+      <p>Расскажите, что нужно сделать и к какому сроку. Если технического задания нет, начнём с примера и сценария.</p>
+      <p><a class="button" href="https://kwork.ru/user/hmsusbusas">Обсудить задачу на Kwork ↗</a></p>
     </section>
   </main>
 
-  <p class="wordmark" aria-hidden="true">zaxdev</p>
+  
   <footer class="foot">
     <p>zaxdev, Москва</p>
     <p><a href="https://github.com/zaxdevv">github.com/zaxdevv</a></p>
