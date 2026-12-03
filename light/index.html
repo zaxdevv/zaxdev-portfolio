@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Formlume — независимая студия света. Светильники небольших серий с выразительными фактурами.">
+<title>Formlume — Независимая студия света</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="shop.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="site-head wrap">
+  <a class="brand" href="#top" aria-label="Formlume — к началу страницы"><img src="assets/mark.svg" alt="" width="28" height="28">formlume<span>.</span></a>
+  <nav aria-label="Основная навигация"><a href="#collection">Каталог</a><a href="#studio">Студия</a></nav>
+  <button class="bag-open" type="button" aria-haspopup="dialog">Корзина <span id="bag-count">0</span></button>
+</header>
+<main id="main">
+<section class="hero wrap" id="top" aria-labelledby="hero-title">
+ <div class="hero-info">
+  <div class="hero-kicker"><span></span> Выбор студии</div>
+  <h1 id="hero-title">Арка <em>01</em></h1>
+  <p class="hero-type">Настольная лампа</p>
+  <p class="hero-desc">Алюминиевый купол на точёном основании. Мягкое пятно света для тихого вечера.</p>
+  <div class="buy-panel">
+   <fieldset><legend>Отделка <span aria-hidden="true">/</span> <strong id="finish-name">Терракота</strong></legend><div class="swatches" id="finishes"></div></fieldset>
+   <button id="hero-buy" class="primary" type="button"><span>В корзину</span><span><span id="hero-price">24 800 ₽</span> <i aria-hidden="true">↗</i></span></button>
+  </div>
+ </div>
+ <figure class="hero-figure">
+  <div class="stage"><img id="hero-image" src="assets/arc-rust.webp" alt="Настольная лампа «Арка 01», отделка «Терракота»" fetchpriority="high"><span class="frame-index" id="frame-index" aria-hidden="true">01 / 03</span></div>
+  <figcaption class="gallery-bar">
+   <div class="views" role="group" aria-label="Виды светильника">
+    <button type="button" data-view="object" aria-pressed="true">Общий вид</button><button type="button" data-view="material" aria-pressed="false">Материал</button><button type="button" data-view="room" aria-pressed="false">В интерьере</button>
+   </div><span class="gallery-note" id="gallery-note" aria-live="polite">Арка 01 · Терракота</span>
+  </figcaption>
+ </figure>
+</section>
+<section class="collection wrap" id="collection" aria-labelledby="collection-title">
+ <div class="section-heading"><div><p class="eyebrow">Коллекция светильников</p><h2 id="collection-title">Формы <em>света.</em></h2></div><p>Три светильника для разных уголков дома.</p></div>
+ <div class="filter-row"><div class="filters" role="group" aria-label="Фильтры каталога">
+  <button type="button" data-filter="all" aria-pressed="true">Все</button><button type="button" data-filter="table" aria-pressed="false">Настольные</button><button type="button" data-filter="pendant" aria-pressed="false">Подвесные</button><button type="button" data-filter="wall" aria-pressed="false">Настенные</button>
+ </div><span id="product-count" role="status">3 модели</span></div>
+ <div id="products" class="products"></div>
+</section>
+<section class="studio" id="studio" aria-labelledby="studio-title"><div class="wrap studio-inner"><img src="assets/room.webp" alt="Терракотовая «Арка 01» на консоли рядом с керамической вазой" width="1120" height="750" loading="lazy"><div><p class="eyebrow">О студии Formlume</p><h2 id="studio-title">Мягкий свет<br>для вечера.</h2><p>Мы создаём светильники, которые хочется оставить включёнными: приятные на ощупь поверхности, природные оттенки и тёплый свет.</p><a href="#collection">Смотреть каталог <span aria-hidden="true">↗</span></a></div></div></section>
+</main>
+<footer class="site-footer wrap"><a class="brand" href="#top" aria-label="Formlume — к началу страницы"><img src="assets/mark.svg" alt="" width="22" height="22">formlume<span>.</span></a><p>Независимая студия света · Демомагазин</p><a href="#top">Наверх ↑</a></footer>
+<dialog id="bag" aria-labelledby="bag-title">
+ <div class="drawer-head"><h2 id="bag-title">Корзина</h2><button class="close" type="button" aria-label="Закрыть корзину" autofocus>×</button></div>
+ <div id="bag-body"></div>
+</dialog>
+<div class="sr-only" id="announcer" role="status"></div>
+</body>
+</html>
